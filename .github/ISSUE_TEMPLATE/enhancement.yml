@@ -1,0 +1,43 @@
+name: Enhancement
+description: A new capability, or a change to how something works by design.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome wanted
+      description: What should be true once this is done? The end state, not how to build it.
+      placeholder: |
+        A customer can download their invoices as a single PDF from the account page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why now
+      description: >
+        What does not doing it cost? "It's a preference" is a fine answer; it sets the
+        priority honestly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Approach, and what was rejected
+      description: >
+        Optional. If an approach is already decided, record it, and record what was
+        ruled out and why, so the reasoning survives and nobody rebuilds a rejected idea.
+    validations:
+      required: false
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints it must respect
+      description: >
+        Optional. Rules from CLAUDE.md or docs/SETTLED.md this must not break: no
+        secrets in the repo, no new dependency without asking, data that must not change.
+    validations:
+      required: false

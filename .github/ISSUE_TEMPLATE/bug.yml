@@ -1,0 +1,79 @@
+name: Bug
+description: Something behaves incorrectly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Plain words are fine. If you can, cite code as `path:line` (e.g. `src/app.ts:42`):
+        it is clickable, and it is how Claude Code sessions find the spot.
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: What goes wrong
+      description: What would someone see or experience?
+      placeholder: |
+        Saving the form shows "Done", but the change is gone after a refresh.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: >
+        Steps to reproduce, error text, screenshots, `path:line` cites, or a command and
+        its output. Say which parts are confirmed and which are only suspected: an
+        unchecked guess recorded as fact is what this field exists to prevent.
+      placeholder: |
+        1. Open /settings, change the name, press Save
+        2. Refresh: the old name is back
+        Confirmed in Chrome on 2026-10-27. Suspected cause: the save request returns 200
+        with an empty body.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it happens
+      multiple: true
+      options:
+        - On a local machine (dev)
+        - Test / staging
+        - Production (live)
+        - CI / GitHub Actions
+        - Not yet known
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: Also apply the matching `sev:` label.
+      options:
+        - "P0 - wrong in production today"
+        - "P1 - broken, or breaks on deploy"
+        - "P2 - debt or cosmetic, no user impact today"
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Blast radius and constraints
+      description: >
+        Optional. What else could the fix touch: logins, payments, stored data, deploys?
+        Is the file generated, or owned by someone else (so the fix belongs elsewhere)?
+    validations:
+      required: false
+
+  - type: textarea
+    id: done
+    attributes:
+      label: How we will know it is fixed
+      description: The observable check. A command and its expected output, or what you will see.
+    validations:
+      required: false

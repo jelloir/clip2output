@@ -1,0 +1,43 @@
+name: Task
+description: Operational or follow-up work, cleanup, a setting to change, a decision to make.
+labels: ["task"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What needs doing
+      description: Use a checklist if it has steps.
+      placeholder: |
+        - [ ] Rotate the email service API key
+        - [ ] Update it in the GitHub Actions secrets
+        - [ ] Send a test email and confirm it arrives
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: >
+        How will we know it worked? Name the observable check. "Deployed" is not a
+        check: things ship that return success with nothing in them.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and cites
+      description: Optional. Background, `path:line` cites, and the doc that governs this.
+    validations:
+      required: false
+
+  - type: textarea
+    id: blockers
+    attributes:
+      label: Blocked on
+      description: >
+        Optional. Anything outside the repo: another team, an admin action, an owner's
+        decision. Apply the `blocked` or `needs-decision` label to match.
+    validations:
+      required: false
