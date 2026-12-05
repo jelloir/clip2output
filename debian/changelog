@@ -1,0 +1,10 @@
+clip2output (1.0.0) trixie; urgency=medium
+
+  * First release, and the first Debian package. Confines each claimed window
+    to its owning output in paint, input and Plasma's screen attribution, and
+    pins KWin's own output for it (for KWin 6.7's per-screen desktops).
+  * The package installs the effect into Qt's plugin directory, and installs
+    only with the KWin it was built for (libkwin6 is pinned to its upstream
+    version). It is not enabled by default.
+
+ -- jelloir <1227295+jelloir@users.noreply.github.com>  Sat, 05 Dec 2026 12:00:00 +1000

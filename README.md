@@ -85,6 +85,34 @@ Because ownership is load-bearing for input as well as pixels, the claiming side
 every change: on taking a window over, on moving it between grids, on evacuating a screen that has
 been unplugged, and on moving windows back to it when it is connected again.
 
+## Debian package (Debian 13 trixie)
+
+Each [release](https://github.com/jelloir/clip2output/releases/latest) has a `.deb` built for
+Debian 13 (trixie), whose KWin is 6.3.6. Download it, then:
+
+```
+sudo apt install ./clip2output_*_amd64.deb
+kwriteconfig6 --file kwinrc --group Plugins --key clip2outputEnabled true
+```
+
+and log out and back in.
+
+The effect uses KWin's private interfaces, so the package depends on the exact upstream KWin
+version it was built for (`libkwin6 (>= 4:6.3.6), libkwin6 (<< 4:6.3.6.~)`): any Debian revision
+of 6.3.6 is accepted, including point releases and local rebuilds, and apt refuses to pair it with
+any other KWin. Trixie stays on 6.3.6, so this only matters on another release or after an
+upgrade to one. There, build the package against the KWin you have, from a checkout of this
+repository:
+
+```
+sudo apt build-dep ./
+dpkg-buildpackage -b -us -uc
+sudo apt install ../clip2output_*_amd64.deb
+```
+
+dpkg replaces the installed `.so` by renaming a new file over it, so installing or upgrading the
+package does not disturb a running KWin, which keeps the old code until the next login.
+
 ## Requirements
 
 - KWin 6.3 or later on Wayland. Built and tested on 6.3.6 and 6.7.4; one source handles both API
@@ -127,7 +155,13 @@ has it open, which is a reliable way to crash a running KWin.
 
 ## Enable
 
-The effect never enables itself. Load it explicitly:
+The effect never enables itself. To have KWin load it at every login:
+
+```
+kwriteconfig6 --file kwinrc --group Plugins --key clip2outputEnabled true
+```
+
+To load or unload it in the running session:
 
 ```
 qdbus6 org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect   clip2output

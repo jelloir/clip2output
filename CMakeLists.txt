@@ -24,3 +24,10 @@ if(NOT DEFINED CLIP2OUTPUT_BUILD_STAMP)
   string(TIMESTAMP CLIP2OUTPUT_BUILD_STAMP "%Y%m%d-%H%M%S" UTC)
 endif()
 target_compile_definitions(clip2output PRIVATE CLIP2OUTPUT_BUILD_STAMP="${CLIP2OUTPUT_BUILD_STAMP}")
+
+# For `cmake --install` and the Debian package. KWin loads effect plugins from Qt's plugin
+# directory, in kwin/effects/plugins/ - note the second "plugins": a .so in kwin/effects/ is
+# found by KPluginMetaData but never loaded. KDEInstallDirs6 asks Qt where that directory is.
+# Installing into a running session this way overwrites in place; use install.sh there.
+include(KDEInstallDirs6)
+install(TARGETS clip2output DESTINATION ${KDE_INSTALL_PLUGINDIR}/kwin/effects/plugins)

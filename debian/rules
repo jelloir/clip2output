@@ -1,0 +1,17 @@
+#!/usr/bin/make -f
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+# The effect is compiled against KWin's private headers, and reads the hitTest vtable slot out
+# of them at build time, so it must only be installed with the KWin it was built against. Pin
+# libkwin6 to that upstream version: any Debian revision of it (a point release, or a locally
+# patched rebuild) is accepted, the next upstream version is not. For 4:6.3.6-1+deb13u1:
+#   libkwin6 (>= 4:6.3.6), libkwin6 (<< 4:6.3.6.~)
+KWIN_VERSION := $(shell dpkg-query -W -f='$${Version}' kwin-dev)
+KWIN_UPSTREAM := $(shell echo '$(KWIN_VERSION)' | sed -E 's/-[^-]+$$//')
+
+%:
+	dh $@
+
+override_dh_gencontrol:
+	dh_gencontrol -- '-Vkwin:Depends=libkwin6 (>= $(KWIN_UPSTREAM)), libkwin6 (<< $(KWIN_UPSTREAM).~)'

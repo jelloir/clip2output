@@ -7,3 +7,11 @@ build/
 .env
 .env.*
 !.env.example
+
+# Debian package build (dpkg-buildpackage -b -us -uc; the .deb lands in the folder above)
+debian/.debhelper/
+debian/clip2output/
+debian/files
+debian/*.substvars
+debian/debhelper-build-stamp
+obj-*/
