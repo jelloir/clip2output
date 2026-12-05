@@ -1,1 +1,9 @@
 build/
+
+# Claude Code: per-person local settings (the shared .claude/settings.json is committed)
+.claude/settings.local.json
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example

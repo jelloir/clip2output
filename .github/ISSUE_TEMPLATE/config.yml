@@ -1,0 +1,10 @@
+# Issues are this project's shared memory and its single source of status.
+# See CLAUDE.md § Work tracking. Repo links point at jelloir/clip2output.
+blank_issues_enabled: true
+contact_links:
+  - name: Already decided? Check SETTLED.md first
+    url: https://github.com/jelloir/clip2output/blob/main/docs/SETTLED.md
+    about: Decisions already taken, and approaches built then rejected. Check before filing something that may already be answered.
+  - name: How work is done here (CLAUDE.md)
+    url: https://github.com/jelloir/clip2output/blob/main/CLAUDE.md
+    about: Branch workflow, rules and constraints. Applies to people and Claude Code alike.
