@@ -780,7 +780,7 @@ private:
         if (!o) {
             // The owning output went away. Fail open rather than guess: KWin is about to move
             // the window onto a live screen (republishing its honest geometry as it does), and
-            // The claiming client evacuates the grid and announces the new owner itself.
+            // the claiming client evacuates the grid and announces the new owner itself.
             m_owner.remove(w);
         }
         return o;
