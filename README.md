@@ -67,6 +67,13 @@ dozen publishes of incomplete ones.
   normally.
 - Passing an empty output name releases the window: it stops being clipped, and its attribution is
   handed back to whichever output actually holds it.
+- A claimed window's output in KWin itself is pinned to its owner too: whenever KWin
+  re-attributes it from its position, the effect puts it back. With KWin 6.7's *Switch desktops
+  independently for each screen*, that makes a column parked past the seam switch desktops with
+  its own screen rather than the neighbour's.
+- If the owning output is disconnected, the claim is dropped and the window is left to KWin, which
+  moves it to a remaining screen. The claiming side then claims it for its new screen, and again
+  for the old one if it moves the window back when that screen is reconnected.
 - **A window that has never been claimed is never touched.** An earlier version guessed an owner
   for every window at first paint, and that guess did not follow programmatic moves — KWin placing
   a dialog, an app repositioning itself, the "Window to Next Screen" shortcut — which left windows
@@ -75,8 +82,8 @@ dozen publishes of incomplete ones.
   gaining new ones.
 
 Because ownership is load-bearing for input as well as pixels, the claiming side has to announce
-every change: on taking a window over, on moving it between grids, and on evacuating a screen that
-has been unplugged.
+every change: on taking a window over, on moving it between grids, on evacuating a screen that has
+been unplugged, and on moving windows back to it when it is connected again.
 
 ## Requirements
 
