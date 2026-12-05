@@ -1,0 +1,39 @@
+Source: clip2output
+Section: kde
+Priority: optional
+Maintainer: jelloir <1227295+jelloir@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13),
+ cmake,
+ extra-cmake-modules,
+ kwin-dev,
+ libdrm-dev,
+ libepoxy-dev,
+ libkf6config-dev,
+ libkf6coreaddons-dev,
+ libkf6windowsystem-dev,
+ libwayland-dev,
+ pkgconf,
+ qt6-base-dev,
+ qt6-declarative-dev
+Standards-Version: 4.7.2
+Homepage: https://github.com/jelloir/clip2output
+Vcs-Browser: https://github.com/jelloir/clip2output
+Vcs-Git: https://github.com/jelloir/clip2output.git
+Rules-Requires-Root: no
+
+Package: clip2output
+Architecture: amd64
+Depends: ${kwin:Depends}, ${misc:Depends}, ${shlibs:Depends}
+Enhances: kwin-wayland
+Description: KWin effect that confines each window to the output that claims it
+ A KWin effect for Wayland that draws a window only on the screen a client
+ (such as a scrolling tiler) has claimed it for over D-Bus, hit-tests it only
+ there, and reports it to Plasma as living there. With screens side by side, a
+ column scrolled past the edge of its screen then disappears at the seam
+ instead of showing on the neighbouring screen. Windows nobody claims are left
+ alone.
+ .
+ It uses KWin's private interfaces, so this build only installs alongside the
+ KWin version it was built against. It is not enabled by default: run
+ "kwriteconfig6 --file kwinrc --group Plugins --key clip2outputEnabled true"
+ and log out and back in.

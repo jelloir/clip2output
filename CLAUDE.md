@@ -16,8 +16,8 @@ is not a project encyclopedia (see *Do not duplicate status*).
 | Merge rule | PR required, 0 approvals. The repo is public, so `scripts/github-setup.sh` enforces it with a GitHub ruleset |
 | What a merge to the default branch triggers | nothing |
 | Preview for the owner to look at | none |
-| Verify commands | build it (README *Build*); for behaviour, load it in a nested `kwin_wayland --virtual` session (README *Enable*) and check `buildStamp()`, `inputClippingStatus()`; pixels at the seam only on real hardware (README *Limits*) |
-| Run it locally | README *Build*, *Install*, *Enable* |
+| Verify commands | `dpkg-buildpackage -b -us -uc` in a clean chroot of the target release (it compiles the effect) and `lintian` with no `E:` or `W:` tags; then load the built `.so` into a headless `kwin_wayland --virtual` session with its own session bus (`QT_PLUGIN_PATH` at the extracted `.deb`) and check `loadEffect`, `buildStamp()` and `inputClippingStatus()` with a window open. Pixels at the seam only on real hardware (README *Limits*) |
+| Run it locally | the `.deb` (README *Debian package*), or README *Build*, *Install*, *Enable* |
 
 **Repo map:**
 
@@ -27,6 +27,7 @@ is not a project encyclopedia (see *Do not duplicate status*).
 | `CMakeLists.txt` | The build |
 | `metadata.json` | KWin plugin metadata, embedded into the `.so` |
 | `install.sh` | Installs a local build without crashing a running KWin |
+| `debian/` | The Debian package (native, one binary package); `debian/rules` pins `libkwin6` to the KWin it was built against |
 | `tools/` | `repro-unclaimed-move.sh`: checks an unclaimed window moved to another screen is still clickable |
 | `docs/verification.md` | The measurements behind the README's claims |
 | `docs/SETTLED.md` | Decisions taken and approaches rejected |
@@ -306,6 +307,15 @@ is lost when the session ends.
 - **Before changing the vtable hook** (`hookHitTest`, `writeVtableSlot`, the
   destructor), read the README's *Input clipping* list: every slot must be put back
   before the library is unmapped, or KWin crashes on the next hit test.
+- **The package installs only with the KWin it was built against.** `debian/rules` pins
+  `libkwin6` to that upstream version, because the effect reads the `hitTest` vtable slot
+  out of KWin's private headers at build time: a `.so` on another KWin patches the wrong
+  slot. Don't loosen the pin; build a package per KWin instead.
+- **A release adds a `debian/changelog` entry in its PR and tags `vX.Y.Z` on that
+  merge**, at James's word, with the `.deb` built in a clean chroot of the target Debian
+  release attached, and the KWin it is for named in the release notes. Tag it with
+  `gh release create vX.Y.Z --target <full merge SHA>`: the `branch-guard` hook blocks
+  pushing a tag from `main`, and a short SHA gives HTTP 422.
 - **Never overwrite an installed `.so` in place** (`cp` over it): it corrupts the mapping
   in the running KWin and crashes it. Write a new file and rename it (`install.sh` does).
   A new build only runs after a re-login; `buildStamp()` says which one is live.

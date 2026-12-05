@@ -24,3 +24,10 @@ addition, such as an `Effect` hit-test override; that is proposed on KDE's GitLa
 back to the honest rectangle, which brings back task buttons on the wrong panel. Done
 would be a check that x is unchanged and the published centre lands on the owner, for
 example from `screenAttributionStatus()`.
+
+### KWin warns that `metadata.json` states an `Id`
+Loading the effect in KWin 6.3.6 logs, twice: `kf.coreaddons: The plugin ".../clip2output.so"
+explicitly states an 'Id' in the embedded metadata. This value should be removed, the resulting
+pluginId will not be affected by it` (headless test session, 2026-12-05). Harmless: the id comes
+from the file name either way. Removing `"Id"` from `metadata.json` silences it; not yet tried on
+6.7.
